@@ -339,11 +339,13 @@ sub bin_services_for_address {
             my $recent_events = $row->{events}->filter({ type => 'missed' });
             $row->{report_open} = ($recent_events->list)[0];
         }
+
         push @out, $row;
     }
 
     $self->waste_task_resolutions($calls->{GetTasks}, \%task_ref_to_row);
     $self->call_hook(munge_bin_services_for_address => \@out);
+    $self->call_hook(waste_allow_non_actionable_report => $_) for @out;
 
     return \@out;
 
