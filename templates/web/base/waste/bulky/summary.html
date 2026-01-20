@@ -41,7 +41,14 @@ SET data = form.saved_data;
   [% UNLESS problem %]
     <div class="govuk-grid-row">
       <div class="govuk-grid-column-two-thirds">
-        [% IF cobrand.moniker == 'sutton' || cobrand.moniker == 'kingston' %]
+        [% IF cobrand.moniker == 'sutton' AND small_items %]
+          <div class="govuk-warning-text error">
+            <div class="govuk-warning-text__content">
+              Please carefully read all the details for your booking including the items as you
+              won't be able to amend the booking once submitted.
+            </div>
+          </div>
+        [% ELSIF cobrand.moniker == 'sutton' || cobrand.moniker == 'kingston' %]
           <div class="govuk-warning-text error">
             <div class="govuk-warning-text__content">
               Please carefully read all the details for your booking including the items as you
